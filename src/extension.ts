@@ -4,8 +4,8 @@ export function activate(context: vscode.ExtensionContext) {
     const disposable = vscode.commands.registerCommand('doi-to-bibtex.converter', async () => {
 
         const input = await vscode.window.showInputBox({
-            prompt: 'Digite o DOI ou a URL do artigo',
-            placeHolder: 'Ex.: 10.1126/science.1157784 ou https://doi.org/10.1126/science.1157784',
+            prompt: 'Enter the DOI or article URL',
+            placeHolder: 'e.g., 10.1126/science.1157784 or https://doi.org/10.1126/science.1157784',
             ignoreFocusOut: true
         });
 
@@ -14,14 +14,14 @@ export function activate(context: vscode.ExtensionContext) {
         const doiRegex = /10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/i;
         const match = input.match(doiRegex);
         if (!match) {
-            vscode.window.showErrorMessage('Não foi possível identificar um DOI válido na entrada.');
+            vscode.window.showErrorMessage('Could not identify a valid DOI in the input.');
             return;
         }
         const doi = match[0];
 
         await vscode.window.withProgress({
             location: vscode.ProgressLocation.Notification,
-            title: `Buscando BibTeX para ${doi}...`,
+            title: `Fetching BibTeX for ${doi}...`,
             cancellable: false
         }, async () => {
             try {
@@ -44,20 +44,20 @@ export function activate(context: vscode.ExtensionContext) {
                     const fileContent = editor.document.getText();
 
                     if (newKey && bibtexKeyExists(fileContent, newKey)) {
-                        const escolha = await vscode.window.showWarningMessage(
-                            `A chave "${newKey}" já existe em ${editor.document.fileName.split(/[\\/]/).pop()}. O que deseja fazer?`,
+                        const choice = await vscode.window.showWarningMessage(
+                            `The key "${newKey}" already exists in ${editor.document.fileName.split(/[\\/]/).pop()}. What would you like to do?`,
                             { modal: true },
-                            'Inserir mesmo assim'
+                            'Insert anyway'
                         );
 
-                        if (escolha !== 'Inserir mesmo assim') {
+                        if (choice !== 'Insert anyway') {
                             return;
                         }
                     }
 
                     await insertIntoBibFile(editor, bibtex);
                     vscode.window.showInformationMessage(
-                        `BibTeX${newKey ? ` "${newKey}"` : ''} inserido ao final de ${editor.document.fileName.split(/[\\/]/).pop()}`
+                        `BibTeX${newKey ? ` "${newKey}"` : ''} inserted at the end of ${editor.document.fileName.split(/[\\/]/).pop()}`
                     );
                 } else {
                     const doc = await vscode.workspace.openTextDocument({
@@ -66,12 +66,12 @@ export function activate(context: vscode.ExtensionContext) {
                     });
                     await vscode.window.showTextDocument(doc);
                     vscode.window.showInformationMessage(
-                        'Nenhum arquivo .bib estava ativo. BibTeX aberto em novo documento.'
+                        'No .bib file is active. BibTeX opened in a new document.'
                     );
                 }
             } catch (error) {
                 vscode.window.showErrorMessage(
-                    `Falha ao obter BibTeX: ${error instanceof Error ? error.message : String(error)}`
+                    `Failed to fetch BibTeX: ${error instanceof Error ? error.message : String(error)}`
                 );
             }
         });
@@ -108,7 +108,7 @@ async function insertIntoBibFile(editor: vscode.TextEditor, bibtex: string): Pro
     });
 
     if (!success) {
-        throw new Error('Não foi possível editar o arquivo .bib (talvez esteja somente leitura).');
+        throw new Error('Could not edit the .bib file (it may be read-only).');
     }
 
     await vscode.window.showTextDocument(doc, editor.viewColumn);
