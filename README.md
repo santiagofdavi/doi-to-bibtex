@@ -1,17 +1,17 @@
 # doi-to-bibtex
 
-Extensão para VS Code que converte um DOI (ou URL do doi.org) em BibTeX diretamente no editor.
+A VS Code extension that converts a DOI (or a doi.org URL) to BibTeX directly in the editor.
 
-## Funcionalidades
+## Features
 
-- Busca o BibTeX diretamente no `doi.org` via Negociação de Conteúdo.
-- Aceita DOI puro (ex.: `10.1126/science.1157784`) ou URL completa.
-- Se houver um arquivo `.bib` ativo, insere a entrada no final do arquivo.
-- Caso contrário, abre o BibTeX em um novo documento.
-- Detecta chaves duplicadas antes de inserir no `.bib`.
+- Retrieves BibTeX directly from `doi.org` using content negotiation.
+- Accepts a DOI (e.g., `10.1126/science.1157784`) or a full URL.
+- Inserts the entry at the end of the active `.bib` file, if one is open.
+- Otherwise, opens the BibTeX entry in a new document.
+- Checks for duplicate keys before inserting into a `.bib` file.
 
-## Uso
+## Usage
 
-1. Abra a Paleta de Comandos (`Ctrl+Shift+P`).
-2. Execute `DOI2Bib: DOI para BibTeX`.
-3. Informe o DOI ou a URL do artigo.
+1. Open the Command Palette (`Ctrl+Shift+P`).
+2. Run `DOI2Bib: DOI to BibTeX`.
+3. Enter the DOI or the article URL.
